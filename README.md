@@ -39,13 +39,26 @@ Every audit runs a deterministic local pipeline followed by manual code-slice ve
 | **PulseIsland v0.5.3 (After — Hardened Release)** | `0/100` | **A+ (Approved)** | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Before Audit (Grade F — Blocked)
-[<img width="1125" height="523" alt="Captura de pantalla 2026-12-01 a la(s) 10 11 36 p  m" src="https://github.com/user-attachments/assets/00da1617-aa93-4b4d-b572-55ab0cc59646" />
-]
+<img width="1125" height="523" alt="Captura de pantalla 2026-12-01 a la(s) 10 11 36 p  m" src="https://github.com/user-attachments/assets/00da1617-aa93-4b4d-b572-55ab0cc59646" />
+
 
 ### After Hardening (Grade A+ — Approved)
-[<img width="1121" height="520" alt="Captura de pantalla 2026-12-01 a la(s) 10 12 04 p  m" src="https://github.com/user-attachments/assets/2f7eabfa-8d52-442f-a39d-7ec72cf34f8d" />
-]
+<img width="1121" height="520" alt="Captura de pantalla 2026-12-01 a la(s) 10 12 04 p  m" src="https://github.com/user-attachments/assets/2f7eabfa-8d52-442f-a39d-7ec72cf34f8d" />
 
+
+
+## 🔬 December 2026 Open-Source Starter Kit Risk Snapshot
+
+Before pitching agencies, we ran **Rehoboam's multi-engine pipeline** (Tree-Sitter AST + OSV live SCA + Git history forensics + manual human triage) against 4 of the most cloned official SaaS & AI starter templates:
+
+| Repository (Commit) | Verified Active CVEs / GHSAs | Highest-Impact Verified Findings | Raw Noise Filtered Out (Human Triage) |
+| :--- | :---: | :--- | :--- |
+| **`vercel/ai-chatbot`** (`a8989b5`) | **4 verified** *(1 Crit, 3 High)* | **`GHSA-2464-fhr4-w9xw` (CRITICAL):** Unauthenticated RCE in `next@16.2.10` Image Optimization API · `CVE-2026-104847` (`prosemirror-view` XSS) · `CVE-2026-103923` (`katex` prototype pollution) · `CVE-2023-54404` (`zod` DoS) | Non-exploitable linter flags |
+| **`vercel/nextjs-subscription-payments`** (`bdd0813`) | **1 verified** *(1 Crit)* | **`GHSA-2464-fhr4-w9xw` (CRITICAL):** Unauthenticated RCE in `next@14.2.3` Image Optimization API (Supabase + Stripe starter) | Example placeholders & parser edge cases |
+| **`nextjs/saas-starter`** (`6e33e58`) | **4 verified** *(3 High, 1 Med)* | **`CVE-2026-39356` (HIGH):** SQL Injection in `drizzle-orm@0.43.1` · `CVE-2026-45623` (`postcss` arbitrary file read) · `CVE-2023-54404` (`zod` DoS) · `CVE-2025-59472` (`next` PPR memory exhaustion) | Local CLI `setup.ts` file writes & example Postgres URI |
+| **`fastapi/full-stack-fastapi-template`** (`f8c6c14`) | **0 active CVEs** *(37 deps clean)* | Clean dependency tree after verification | 170+ Bandit `assert` test-suite alerts |
+
+> **Why human triage matters:** Raw scanners flagged nearly 200 alerts on FastAPI (mostly `pytest` asserts) and local setup scripts in `saas-starter`. Every Rehoboam client report strips out scanner noise and delivers only exploitable, verifiable risks + a pre-deploy build bundle audit (`.next` / `dist` secrets & exposed `.js.map` check).
 ---
 
 ## 💼 Services & Turnaround
