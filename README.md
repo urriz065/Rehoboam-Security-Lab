@@ -61,12 +61,27 @@ Before pitching agencies, we ran **Rehoboam's multi-engine pipeline** (Tree-Sitt
 > **Why human triage matters:** Raw scanners flagged nearly 200 alerts on FastAPI (mostly `pytest` asserts) and local setup scripts in `saas-starter`. Every Rehoboam client report strips out scanner noise and delivers only exploitable, verifiable risks + a pre-deploy build bundle audit (`.next` / `dist` secrets & exposed `.js.map` check).
 ---
 
+## 🛡️ Verified Engines & Live Benchmarks (0 LLM Tokens)
+
+Rehoboam runs deterministic, local-first security engines—your proprietary source code is never sent to third-party LLM APIs.
+
+* **Supabase RLS Formal Verification (Z3 SMT Solver):** Encodes PostgreSQL `CREATE POLICY` rules into Z3 constraints to mathematically prove (`SAT` / `UNSAT`) whether anonymous or cross-tenant IDOR access is possible.
+  > **Sample Z3 Counterexample:** `[HIGH] CWE-639` on `payouts` — `SAT -> role=authenticated, auth.uid()=2 (attacker) != row.owner=1 (victim), pred='auth.uid() IS NOT NULL' => ACCESS GRANTED`
+* **Deterministic MCP Server & AI Agent Auditor:** Parses Python ASTs, JS/TS handlers, and `mcp.json` configs to catch **Tool Poisoning** (`<IMPORTANT>` overrides, invisible Unicode Tag `U+E0000` smuggling), RCE, unvalidated SSRF, and overprivileged configs.
+  > **Live Benchmark (`modelcontextprotocol/python-sdk` — 20.69s):** Scanned **459 MCP tools** with surgical signal (caught `subprocess(..., shell=True)` in `src/mcp/cli/cli.py:48` via multi-engine consensus).
+* **Drop-In AI Tarpit & Canary Middleware:** Zero-dependency defensive middleware (`middleware.ts` passing `tsc --strict` for Next.js Edge, and ASGI for FastAPI) that traps automated AI recon scanners (`/.env`, `/api/internal/*`) with a single non-blocking webhook alert.
+  > **Stress Test:** 1,500 concurrent attacker IPs handled in **94.1 ms** with bounded memory (`1024/1024` cap); 200 legitimate requests passed untouched in **2.1 ms**.
+* **Surgical CI/CD PR Gate (`Diff Guard`):** Audits only newly added/modified lines on every Pull Request (~120 ms, zero legacy debt noise), triggers Z3 on `.sql` migrations, and maps modified function callers.
+
+---
+
 ## 💼 Services & Turnaround
 
 | Package | What's Included | Turnaround | Price |
 | :--- | :--- | :---: | :---: |
-| **Express Security Audit** | Full multi-engine scan + manual false-positive removal + SHA-256 Executive PDF Report + prioritized remediation plan | 24 hours | **$99 USD** |
-| **Audit + Hardening PR** | Everything above + clean Pull Request patching all `CRITICAL` & `HIGH` issues + final **Grade A+** verification certificate | 48 hours | **$249 USD** |
+| **Express Security Audit** | Full multi-engine scan + Z3 Supabase RLS proofs + MCP/Agent check + manual false-positive removal + SHA-256 Executive Report | 24 hours | **$99 USD** |
+| **Audit + Hardening PR** | Everything above + ready-to-merge Pull Request patching all `CRITICAL` & `HIGH` issues + drop-in **AI Tarpit & Canary Middleware** | 48 hours | **$249 USD** |
+| **CI/CD Security Retainer** | Automated **Rehoboam Diff Guard** GitHub Action on every PR (~120 ms) + ongoing RLS, CVE & MCP regression protection | Monthly | **$300–$550/mo** |
 
 * **Supported Stacks:** Python (FastAPI, Flask, Django, Telegram/AI Bots), JavaScript/TypeScript (Node.js, React, Next.js, Supabase/Stripe), Android/Kotlin.
 * **Confidentiality:** Strict privacy & formal **NDA** available prior to repository access.
