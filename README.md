@@ -9,7 +9,7 @@ Founded by **Jesús Urribarri** — combining automated multi-engine static anal
 Run a 10-second baseline check on any Next.js / Supabase / Node MVP before deploying:
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/urriz065/Rehoboam-Security-Lab/main/check_mvp.sh  https://raw.githubusercontent.com/urriz065/Rehoboam-Security-Lab/main/check_mvp.sh  | bash
+curl -sSL https://raw.githubusercontent.com/urriz065/Rehoboam-Security-Lab/main/check_mvp.sh | bash
 ```
 
 Checks for exposed `.js.map` source maps, `service_role` / `NEXT_PUBLIC_` secret leaks, tracked `.env` files in Git, and active lockfile CVEs via OSV-Scanner (or `npm audit`).
